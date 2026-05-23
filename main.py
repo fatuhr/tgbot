@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import os
 from aiogram import Bot, Dispatcher, F
 from aiogram.types import (
     Message, CallbackQuery, InlineKeyboardMarkup,
@@ -14,7 +15,7 @@ from aiogram.client.session.aiohttp import AiohttpSession
 from deep_translator import GoogleTranslator
 
 # ─── CONFIG ───────────────────────────────────────────────────────────────────
-BOT_TOKEN = "8254627450:AAGeqkU_-La_69yDg_jPzFVcw-BQXuMETbg"
+BOT_TOKEN = os.environ["BOT_TOKEN"]
 
 # Прокси для v2ray/Xray — укажи свой порт:
 # v2rayN  → обычно 10809
@@ -22,7 +23,7 @@ BOT_TOKEN = "8254627450:AAGeqkU_-La_69yDg_jPzFVcw-BQXuMETbg"
 # Clash   → обычно 7890
 # Hiddify → обычно 2334
 # Если VPN работает системно и прокси не нужен — поставь PROXY = None
-PROXY = "socks5://127.0.0.1:10808"
+PROXY = os.environ.get("PROXY")
 
 # ─── INIT ─────────────────────────────────────────────────────────────────────
 logging.basicConfig(level=logging.INFO)
